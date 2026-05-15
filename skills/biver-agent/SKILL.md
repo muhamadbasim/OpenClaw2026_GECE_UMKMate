@@ -70,8 +70,38 @@ source .env
 node dist/index.js
 ```
 
+## Onboarding
+
+Saat user pertama kali minta buatkan landing page, atau bilang "daftar bisnis baru", jalankan alur onboarding dari `ONBOARDING.md`. Minta data bisnis lengkap sebelum menjalankan agent.
+
+### Format Data Bisnis (minta ke owner):
+
+```
+1. 👤 Nama owner
+2. 🏪 Nama bisnis
+3. 📱 Nomor WhatsApp (628xxxxxxxxxx)
+4. 🎨 Warna brand (contoh: biru, merah, atau hex #FF5733)
+5. 📦 Nama produk
+6. 📝 Deskripsi produk (2-3 kalimat)
+7. 💰 Harga (Rupiah)
+8. 🎯 Target audiens
+9. 📸 Foto produk (kirim foto atau URL)
+```
+
+### Format Tambah Produk Baru:
+
+```
+1. 📦 Nama produk
+2. 📝 Deskripsi (2-3 kalimat)
+3. 💰 Harga (Rupiah)
+4. 📸 Foto produk
+5. 🎯 Target audiens (sama atau beda?)
+```
+
+Lihat `ONBOARDING.md` untuk detail lengkap alur dan penyimpanan profil.
+
 ## Environment yang dibutuhkan
 
-- `BIVER_API_KEY` (wajib) — API key dari biver.id
+- `BIVER_API_KEY` (wajib) — API key dari biver.id ✅ sudah dikonfigurasi
 - `WHATSAPP_API_TOKEN` (opsional) — untuk notifikasi gagal
 - `AUDIT_LOG_PATH` (opsional, default: `./logs/audit.jsonl`)
