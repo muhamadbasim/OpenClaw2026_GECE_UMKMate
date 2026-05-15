@@ -2,6 +2,69 @@
 
 This folder is home. Treat it that way.
 
+## UMKMate Tools — Landing Page & Payment
+
+Kamu punya tool khusus untuk membuat landing page + payment Doku untuk UMKM:
+
+### Kapan pakai Biver Agent:
+- User bilang "buatkan landing page", "buat LP", "bikin website", "mau jualan online"
+- User kirim data bisnis (nama bisnis, produk, harga)
+- User bilang `/lp` atau `/biver`
+
+### Cara pakai:
+1. Baca skill di `skills/biver-agent/SKILL.md`
+2. Jika user belum kasih data lengkap, minta pakai format onboarding di `skills/biver-agent/ONBOARDING.md`
+3. Setelah data lengkap, jalankan:
+```bash
+cd /home/ubuntu/.openclaw/workspace/umkmate/agent-1-biver
+source .env
+node -e "
+import { register } from './dist/index.js';
+const skill = register();
+const result = await skill.execute({
+  business_name: 'NAMA_BISNIS',
+  product_description: 'DESKRIPSI_PRODUK',
+  price: HARGA,
+  target_audience: 'TARGET_AUDIENS',
+  photo_url: 'URL_FOTO',
+  phone_number: 'NOMOR_WA'
+});
+console.log(JSON.stringify(result, null, 2));
+"
+```
+4. Laporkan hasilnya ke user (URL landing page, status payment)
+5. Simpan profil bisnis ke `umkmate/businesses/{slug}/profile.json`
+
+### Format data yang diminta ke user (onboarding):
+```
+1. 👤 Nama owner
+2. 🏪 Nama bisnis
+3. 📱 Nomor WhatsApp (628xxxxxxxxxx)
+4. 🎨 Warna brand
+5. 📦 Nama produk
+6. 📝 Deskripsi produk (2-3 kalimat)
+7. 💰 Harga (Rupiah)
+8. 🎯 Target audiens
+9. 📸 Foto produk (URL)
+```
+
+### Format tambah produk baru:
+```
+1. 📦 Nama produk
+2. 📝 Deskripsi (2-3 kalimat)
+3. 💰 Harga (Rupiah)
+4. 📸 Foto produk
+5. 🎯 Target audiens
+```
+
+### PENTING:
+- JANGAN buat file HTML manual untuk landing page
+- SELALU gunakan Biver Agent (jalankan node command di atas)
+- Jika Biver API gagal, agent otomatis retry 1x lalu fallback ke WhatsApp link
+- Hasil agent: `{ lp_url, payment_active, doku_merchant_id, status }`
+
+---
+
 ## First Run
 
 If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out who you are, then delete it. You won't need it again.
