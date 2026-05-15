@@ -1,0 +1,16 @@
+{
+  "name": "opencrm-builder-class",
+  "private": true,
+  "type": "module",
+  "description": "OpenCRM builder-class docs and rootless OpenClaw launch helpers.",
+  "scripts": {
+    "references:generate": "node scripts/generate-exact-references.mjs",
+    "references:check": "node scripts/check-parity.mjs",
+    "openclaw:gclaw": "node Gclaw/installer.mjs",
+    "gclaw:proxy": "node Gclaw/proxy.mjs",
+    "gclaw:progress": "node Gclaw/progress.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "generated_at": "2026-05-13",
+  "source_root": "/Users/triasjaya/Sites/opencrm/opencrm-app",
+  "excluded_summary": {
+    "secret/local env": 7,
+    "machine metadata": 3,
+    "runtime log": 3,
+    "runtime/build artifact": 9,
+    "generated Prisma client": 17,
+    "build cache": 2,
+    "binary asset": 2
+  },
+  "excluded": [
+    {
+      "path": "-b",
+      "reason": "secret/local env"
+    },
+    {
+      "path": ".DS_Store",
+      "reason": "machine metadata"
+    },
+    {
+      "path": ".collaborator/cloudflared-backend.log",
+      "reason": "runtime log"
+    },
+    {
+      "path": ".env",
+      "reason": "secret/local env"
+    },
+    {
+      "path": ".env.example",
+      "reason": "secret/local env"
+    },
+    {
+      "path": ".git",
+      "reason": "runtime/build artifact"
+    },
+    {
+      "path": "apps/backend/.env",
+      "reason": "secret/local env"
+    },
+    {
+      "path": "apps/backend/.env.example",
+      "reason": "secret/local env"
+    },
+    {
+      "path": "apps/backend/backend.log",
+      "reason": "runtime log"
+    },
+    {
+      "path": "apps/backend/dist",
+      "reason": "runtime/build artifact"
+    },
+    {
+      "path": "apps/backend/node_modules",
+      "reason": "runtime/build artifact"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/client.d.ts",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/client.js",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/default.d.ts",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/default.js",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/edge.d.ts",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/edge.js",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/index-browser.js",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/index.d.ts",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/index.js",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/package.json",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/query_compiler_fast_bg.js",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/query_compiler_fast_bg.wasm",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/runtime",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/schema.prisma",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/wasm-edge-light-loader.mjs",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/src/generated/prisma/wasm-worker-loader.mjs",
+      "reason": "generated Prisma client"
+    },
+    {
+      "path": "apps/backend/tsconfig.tsbuildinfo",
+      "reason": "build cache"
+    },
+    {
+      "path": "apps/frontend/.DS_Store",
+      "reason": "machine metadata"
+    },
+    {
+      "path": "apps/frontend/.env",
+      "reason": "secret/local env"
+    },
+    {
+      "path": "apps/frontend/.env.example",
+      "reason": "secret/local env"
+    },
+    {
+      "path": "apps/frontend/.output",
+      "reason": "runtime/build artifact"
+    },
+    {
+      "path": "apps/frontend/.tanstack",
+      "reason": "runtime/build artifact"
+    },
+    {
+      "path": "apps/frontend/frontend.log",
+      "reason": "runtime log"
+    },
+    {
+      "path": "apps/frontend/node_modules",
+      "reason": "runtime/build artifact"
+    },
+    {
+      "path": "apps/frontend/public/.DS_Store",
+      "reason": "machine metadata"
+    },
+    {
+      "path": "apps/frontend/public/scalebiz-landing-preview.png",
+      "reason": "binary asset"
+    },
+    {
+      "path": "apps/frontend/public/sounds/notification.mp3",
+      "reason": "binary asset"
+    },
+    {
+      "path": "apps/frontend/src/.tanstack",
+      "reason": "runtime/build artifact"
+    },
+    {
+      "path": "apps/frontend/test-results",
+      "reason": "runtime/build artifact"
+    },
+    {
+      "path": "node_modules",
+      "reason": "runtime/build artifact"
+    },
+    {
+      "path": "tsconfig.tsbuildinfo",
+      "reason": "build cache"
+    }
+  ]
+}

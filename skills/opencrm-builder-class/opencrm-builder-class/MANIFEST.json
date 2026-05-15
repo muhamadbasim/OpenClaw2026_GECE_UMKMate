@@ -1,0 +1,727 @@
+{
+  "project": "OpenCRM",
+  "alias": "Scalebiz",
+  "generated_at": "2026-05-13",
+  "purpose": "Machine-readable documentation map for OpenClaw or any AI rebuild agent.",
+  "entrypoint": "OPENCLAW.md",
+  "student_first_file": "OPENCLAW.md",
+  "root_policy": "Root instructions are consolidated into OPENCLAW.md. Older root docs live under reference/root/ as optional detail, not first-read prompts.",
+  "read_order": [
+    "OPENCLAW.md",
+    "reference/source/INDEX.md",
+    "reference/source/ROOT-SOURCE-MANIFEST.json",
+    "backend/reference/INDEX.md",
+    "backend/reference/BACKEND-SOURCE-MANIFEST.json",
+    "frontend/reference/INDEX.md",
+    "frontend/reference/FRONTEND-SOURCE-MANIFEST.json",
+    "Gclaw/README.md",
+    "Gclaw/blueprint.md",
+    "database/schema.sql",
+    "database/ERD.md",
+    "database/SEED-DATA.md",
+    "backend/SOURCE-REFERENCE.md",
+    "backend/modules/SOURCE-REFERENCE.md",
+    "backend/modules/auth/SOURCE-REFERENCE.md",
+    "backend/modules/auth/API-CONTEXT-REFERENCE.md",
+    "backend/blueprint.md",
+    "backend/API-CONTRACTS.md",
+    "backend/PIPELINE.md",
+    "backend/SOCKET-EVENTS.md",
+    "backend/STATE-MACHINES.md",
+    "shared/SOURCE-REFERENCE.md",
+    "shared/TYPES.md",
+    "frontend/NAVIGATION-SCOPE.md",
+    "frontend/SOURCE-REFERENCE.md",
+    "frontend/routes/SOURCE-REFERENCE.md",
+    "frontend/routes/_app/SOURCE-REFERENCE.md",
+    "frontend/routes/login/SOURCE-REFERENCE.md",
+    "frontend/routes/register/SOURCE-REFERENCE.md",
+    "frontend/routes/onboarding/SOURCE-REFERENCE.md",
+    "frontend/components/SOURCE-REFERENCE.md",
+    "frontend/components/opencrm/SOURCE-REFERENCE.md",
+    "frontend/lib/SOURCE-REFERENCE.md",
+    "frontend/blueprint.md",
+    "frontend/UI-REFERENCE.md",
+    "frontend/PAGE-API-MAP.md",
+    "reference/root/INTEGRATIONS.md"
+  ],
+  "ports": {
+    "backend_api": 3010,
+    "socket_io": 3011,
+    "frontend": 3005,
+    "postgres": 5432,
+    "redis": 6379
+  },
+  "workspace": {
+    "builder_class_default_path": "/home/openclaw/opencrm-builder-class",
+    "app_output_default_path": "/home/openclaw/.openclaw/workspace/opencrm-app",
+    "rule": "Read docs/contracts from builder class; write generated frontend/backend code only to app output workspace."
+  },
+  "commands": {
+    "verify_git": "git --version",
+    "verify_node": "node --version",
+    "verify_npx": "npx --version",
+    "verify_bun": "bun --version",
+    "verify_postgres_client": "psql --version && createdb --version",
+    "verify_redis": "redis-cli ping",
+    "create_database": "createdb -h \"$PGHOST\" -p \"$PGPORT\" -U \"$PGUSER\" \"$PGDATABASE\"",
+    "enable_pgvector": "psql \"$DATABASE_URL\" -c \"CREATE EXTENSION IF NOT EXISTS vector;\"",
+    "import_schema_sql": "psql \"$DATABASE_URL\" -f \"$OPENCRM_BUILDER_CLASS/database/schema.sql\"",
+    "verify_postgres_access": "psql \"$DATABASE_URL\" -c \"SELECT current_database(), current_user;\"",
+    "verify_redis_access": "redis-cli -u \"$REDIS_URL\" ping",
+    "install": "bun install",
+    "db_push": "bun run db:push",
+    "db_generate": "bun run db:generate",
+    "seed_core": "bun run --filter backend db:seed",
+    "build_backend": "bun run build:backend",
+    "build_frontend": "bun run build:frontend",
+    "dev_backend": "./run-backend.sh",
+    "dev_frontend": "bun run dev:frontend",
+    "openclaw_gclaw": "npm run openclaw:gclaw",
+    "gclaw_progress": "npm run gclaw:progress -- list",
+    "gclaw_proxy": "npm run gclaw:proxy",
+    "generate_exact_references": "node scripts/generate-exact-references.mjs",
+    "check_parity": "node scripts/check-parity.mjs"
+  },
+  "prerequisites": {
+    "required": [
+      "Git",
+      "Node.js 20+ with npm/npx",
+      "Bun 1.1+",
+      "PostgreSQL 15+ with pgvector",
+      "PostgreSQL client tools: psql and createdb",
+      "Redis 7+"
+    ],
+    "recommended": [
+      "Docker",
+      "Browser for frontend verification",
+      "Cloudflared for public webhook testing"
+    ],
+    "gclaw_rootless": [
+      "Node.js 20+ with npm",
+      "micromamba bootstrap access",
+      "conda-forge PostgreSQL 18",
+      "conda-forge Redis",
+      "pgvector extension",
+      "Cloudflare Tunnel token"
+    ],
+    "local_services": {
+      "postgres_pgvector": 5432,
+      "redis": 6379,
+      "gclaw_proxy": 8080
+    }
+  },
+  "execution_guardrails": {
+    "rule": "Do not lint, build, test, start servers, or run browser smoke tests until ordered gates and source tree parity are complete.",
+    "blocked_before_gates_complete": [
+      "bun run lint",
+      "bunx biome",
+      "tsc --noEmit",
+      "bun run build:*",
+      "vite build",
+      "bun test",
+      "bun run test",
+      "bun run dev:*",
+      "bun run start:*",
+      "./run-backend.sh",
+      "./run-frontend.sh",
+      "browser smoke tests"
+    ],
+    "allowed_early": [
+      "read docs",
+      "check source tree files with read-only test/find commands",
+      "install system prerequisites",
+      "install dependencies",
+      "create env files",
+      "start Postgres/Redis",
+      "run database setup at database gate",
+      "generate Prisma client after schema exists",
+      "execute core seed after schema/client are ready",
+      "inspect source for ambiguity",
+      "edit files for current stage"
+    ],
+    "ordered_gates": [
+      "toolchain verified",
+      "docs read order completed",
+      "repository scaffolded",
+      "source tree parity from OPENCLAW.md section 8 completed",
+      "env examples copied and required local values filled",
+      "PostgreSQL with pgvector and Redis running",
+      "PostgreSQL and Redis access verified using OPENCLAW.md section 6 and reference/root/TOOLS.md when needed",
+      "database created and schema.sql imported",
+      "Prisma client generated",
+      "core seed executed",
+      "backend API contract implemented",
+      "frontend page/API map implemented",
+      "pipeline/socket/state parity reviewed",
+      "final lint/build/test/server smoke"
+    ]
+  },
+  "documents": [
+    {
+      "path": "OPENCLAW.md",
+      "category": "single-entrypoint",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "student prompt",
+        "zip replace rule",
+        "GCLAW mode",
+        "lanjut/progress protocol",
+        "no-run guardrail",
+        "source tree parity",
+        "Better Auth parity",
+        "Tailwind/sidebar contract",
+        "source reference map",
+        "acceptance checks"
+      ]
+    },
+    {
+      "path": "Gclaw/README.md",
+      "category": "gclaw-rootless-runbook",
+      "priority": 0,
+      "must_read": false,
+      "contains": [
+        "npm run openclaw:gclaw",
+        "rootless installer",
+        "Cloudflare Tunnel routing",
+        "public progress",
+        "micromamba PostgreSQL 18",
+        "Redis fallback",
+        "progress CLI"
+      ]
+    },
+    {
+      "path": "Gclaw/blueprint.md",
+      "category": "gclaw-rootless-blueprint",
+      "priority": 1,
+      "must_read": false,
+      "contains": [
+        "GCLAW env contract",
+        "rootless infra",
+        "public progress milestones",
+        "OpenClaw build gates"
+      ]
+    },
+    {
+      "path": "reference/root/STUDENT-PROTOCOL.md",
+      "category": "archive-runbook",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "lanjut protocol",
+        "progress protocol",
+        "student prompts",
+        "no-run guardrail"
+      ]
+    },
+    {
+      "path": "reference/root/AUTH-PARITY.md",
+      "category": "archive-auth",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "Better Auth login",
+        "Better Auth register",
+        "cookies",
+        "localStorage",
+        "auth context",
+        "appContext",
+        "acceptance checklist",
+        "split-code strategy"
+      ]
+    },
+    {
+      "path": "reference/root/SOURCE-REFERENCE.md",
+      "category": "archive-source-reference",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "split source reference map",
+        "no full source policy",
+        "folder reference order",
+        "canonical snippet strategy"
+      ]
+    },
+    {
+      "path": "reference/root/SOURCE-TREE-PARITY.md",
+      "category": "archive-runbook",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "source tree parity",
+        "required files",
+        "Tailwind activation check",
+        "no-run gate"
+      ]
+    },
+    {
+      "path": "reference/root/REBUILD-FROM-SCRATCH.md",
+      "category": "archive-runbook",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "implementation order",
+        "verification gates",
+        "acceptance target"
+      ]
+    },
+    {
+      "path": "reference/root/TOOLS.md",
+      "category": "archive-tools",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "workspace separation",
+        "PostgreSQL connection",
+        "Redis connection",
+        "schema import",
+        "access verification"
+      ]
+    },
+    {
+      "path": "reference/root/SETUP.md",
+      "category": "archive-setup",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "local setup",
+        "environment preparation",
+        "service setup"
+      ]
+    },
+    {
+      "path": "reference/root/README.md",
+      "category": "archive-index",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "documentation inventory",
+        "quick path by goal"
+      ]
+    },
+    {
+      "path": "reference/root/PRD.md",
+      "category": "archive-product",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "global product requirements"
+      ]
+    },
+    {
+      "path": "reference/root/TECHSTACK.md",
+      "category": "archive-architecture",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "runtime",
+        "backend stack",
+        "frontend stack",
+        "queues",
+        "deployment"
+      ]
+    },
+    {
+      "path": "reference/root/MEMORY.md",
+      "category": "archive-architecture",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "global decisions",
+        "conventions"
+      ]
+    },
+    {
+      "path": "database/schema.sql",
+      "category": "database",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "tables",
+        "constraints",
+        "indexes",
+        "extensions"
+      ]
+    },
+    {
+      "path": "database/ERD.md",
+      "category": "database",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "mermaid ERD",
+        "domain groupings",
+        "tenant relationships"
+      ]
+    },
+    {
+      "path": "database/SEED-DATA.md",
+      "category": "database",
+      "priority": 1,
+      "must_read": true,
+      "contains": [
+        "seed commands",
+        "initial data",
+        "catalog seeds"
+      ]
+    },
+    {
+      "path": "database/blueprint.md",
+      "category": "database",
+      "priority": 2,
+      "must_read": false,
+      "contains": [
+        "database architecture notes"
+      ]
+    },
+    {
+      "path": "backend/SOURCE-REFERENCE.md",
+      "category": "backend",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "backend source shape",
+        "Elysia plugin order",
+        "CORS",
+        "Better Auth mount",
+        "module mounting"
+      ]
+    },
+    {
+      "path": "backend/modules/auth/API-CONTEXT-REFERENCE.md",
+      "category": "backend-auth",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "missing /api/auth/context prevention",
+        "authModule mount rule",
+        "context endpoint",
+        "onboarding endpoint",
+        "frontend organization API contract"
+      ]
+    },
+    {
+      "path": "backend/API-CONTRACTS.md",
+      "category": "backend",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "REST routes",
+        "auth requirements",
+        "request schemas",
+        "response patterns"
+      ]
+    },
+    {
+      "path": "backend/PIPELINE.md",
+      "category": "backend",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "message pipeline",
+        "webhook flow",
+        "AI flow",
+        "outbound flow"
+      ]
+    },
+    {
+      "path": "backend/SOCKET-EVENTS.md",
+      "category": "backend",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "Socket.IO rooms",
+        "events",
+        "payloads",
+        "known realtime gaps"
+      ]
+    },
+    {
+      "path": "backend/STATE-MACHINES.md",
+      "category": "backend",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "conversation status",
+        "message status",
+        "flow runtime",
+        "handover",
+        "broadcast",
+        "knowledge",
+        "commerce"
+      ]
+    },
+    {
+      "path": "backend/blueprint.md",
+      "category": "backend",
+      "priority": 1,
+      "must_read": true,
+      "contains": [
+        "backend architecture",
+        "modules",
+        "plugins",
+        "workers"
+      ]
+    },
+    {
+      "path": "backend/STRUCTURE.md",
+      "category": "backend",
+      "priority": 2,
+      "must_read": false,
+      "contains": [
+        "backend directory map"
+      ]
+    },
+    {
+      "path": "backend/IMPLEMENTATION-STATUS.md",
+      "category": "backend",
+      "priority": 2,
+      "must_read": false,
+      "contains": [
+        "backend completion status"
+      ]
+    },
+    {
+      "path": "shared/SOURCE-REFERENCE.md",
+      "category": "shared",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "shared source shape",
+        "carrier contract",
+        "semantic types"
+      ]
+    },
+    {
+      "path": "shared/TYPES.md",
+      "category": "shared",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "shared interfaces",
+        "status strings",
+        "response envelopes",
+        "realtime payload types"
+      ]
+    },
+    {
+      "path": "frontend/SOURCE-REFERENCE.md",
+      "category": "frontend",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "frontend source shape",
+        "Vite",
+        "Tailwind activation",
+        "shell rules",
+        "auth",
+        "navigation",
+        "exact source reference entrypoint"
+      ]
+    },
+    {
+      "path": "frontend/reference/INDEX.md",
+      "category": "exact-frontend-source-reference",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "exact frontend source map",
+        "208 source files",
+        "WhatsApp provider UI",
+        "AI Agents route"
+      ]
+    },
+    {
+      "path": "frontend/reference/FRONTEND-SOURCE-MANIFEST.json",
+      "category": "exact-frontend-source-reference",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "machine-readable frontend source reference map",
+        "208 source files",
+        "path to reference mapping",
+        "hashes"
+      ]
+    },
+    {
+      "path": "frontend/NAVIGATION-SCOPE.md",
+      "category": "frontend",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "screenshot sidebar scope",
+        "visible nav items",
+        "takedown menus",
+        "BottomNav scope",
+        "design tokens"
+      ]
+    },
+    {
+      "path": "frontend/PAGE-API-MAP.md",
+      "category": "frontend",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "route to API map",
+        "socket listeners",
+        "data flow"
+      ]
+    },
+    {
+      "path": "frontend/UI-REFERENCE.md",
+      "category": "frontend",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "login UI",
+        "sidebar UI",
+        "dashboard UI",
+        "CSS reference"
+      ]
+    },
+    {
+      "path": "frontend/blueprint.md",
+      "category": "frontend",
+      "priority": 1,
+      "must_read": true,
+      "contains": [
+        "frontend architecture",
+        "routes",
+        "components",
+        "state"
+      ]
+    },
+    {
+      "path": "frontend/STRUCTURE.md",
+      "category": "frontend",
+      "priority": 2,
+      "must_read": false,
+      "contains": [
+        "frontend directory map"
+      ]
+    },
+    {
+      "path": "frontend/IMPLEMENTATION-STATUS.md",
+      "category": "frontend",
+      "priority": 2,
+      "must_read": false,
+      "contains": [
+        "frontend completion status"
+      ]
+    },
+    {
+      "path": "reference/root/INTEGRATIONS.md",
+      "category": "archive-integrations",
+      "priority": 3,
+      "must_read": false,
+      "contains": [
+        "WhatsApp",
+        "R2/S3",
+        "AI/RAG",
+        "Pakasir",
+        "Socket.IO",
+        "Xendit compatibility"
+      ]
+    },
+    {
+      "path": "reference/source/INDEX.md",
+      "category": "exact-root-source-reference",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "exact root/deploy/config source map",
+        "50 source files",
+        "checksums"
+      ]
+    },
+    {
+      "path": "reference/source/ROOT-SOURCE-MANIFEST.json",
+      "category": "exact-root-source-reference",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "machine-readable root source reference map",
+        "50 source files",
+        "hashes"
+      ]
+    },
+    {
+      "path": "backend/reference/INDEX.md",
+      "category": "exact-backend-source-reference",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "exact backend source map",
+        "Prisma",
+        "modules",
+        "workers",
+        "tests",
+        "Baileys"
+      ]
+    },
+    {
+      "path": "backend/reference/BACKEND-SOURCE-MANIFEST.json",
+      "category": "exact-backend-source-reference",
+      "priority": 0,
+      "must_read": true,
+      "contains": [
+        "machine-readable backend source reference map",
+        "256 source files",
+        "hashes"
+      ]
+    },
+    {
+      "path": "scripts/check-parity.mjs",
+      "category": "tooling",
+      "priority": 1,
+      "must_read": false,
+      "contains": [
+        "source reference checksum parity",
+        "database parity",
+        "read_order smoke check"
+      ]
+    }
+  ],
+  "known_pitfalls": [
+    "Resolved conversations are terminal; new inbound creates a new conversation row.",
+    "Handover timeout does not persist an expired status; it escalates or triages while pending.",
+    "Xendit variables exist but current mounted payment flow is Pakasir-first.",
+    "Most statuses are strings, not Prisma enums.",
+    "Socket.IO contract documents current auth/listener gaps.",
+    "Keep /api and /api/v1 compatibility routes where documented.",
+    "Frontend login/register must use root Better Auth endpoints, not /api/auth/login.",
+    "AI Agents is a visible sidebar item; do not show Metrics, Analytics, Developers, Apps, Integration, Help, or Pipeline in the sidebar."
+  ],
+  "acceptance": {
+    "source_tree": "matches OPENCLAW.md section 8 before lint/build/dev/test",
+    "auth": "matches OPENCLAW.md section 9 for Better Auth, cookies, localStorage, and context resolution",
+    "source_reference": "implementation follows split SOURCE-REFERENCE.md files and frontend/reference exact source files without requiring a single full source dump",
+    "database": "matches database/schema.sql",
+    "api": "matches backend/API-CONTRACTS.md",
+    "sidebar": "matches frontend/NAVIGATION-SCOPE.md and excludes takedown menus",
+    "frontend": "matches frontend/NAVIGATION-SCOPE.md, frontend/PAGE-API-MAP.md, and frontend/UI-REFERENCE.md",
+    "realtime": "matches backend/SOCKET-EVENTS.md",
+    "business_rules": "matches backend/STATE-MACHINES.md",
+    "pipeline": "matches backend/PIPELINE.md"
+  },
+  "snapshot": {
+    "generated_at": "2026-05-13",
+    "source_root": "/Users/triasjaya/Sites/opencrm/opencrm-app",
+    "root_reference_files": 50,
+    "backend_reference_files": 256,
+    "frontend_reference_files": 208,
+    "prisma_models": 113,
+    "sql_tables": 113,
+    "migrations": 23,
+    "excluded_policy": [
+      "secrets and .env files",
+      "runtime logs",
+      "node_modules",
+      "generated Prisma client",
+      ".tanstack/.output/dist/build caches",
+      "test-results",
+      "binary assets"
+    ]
+  }
+}

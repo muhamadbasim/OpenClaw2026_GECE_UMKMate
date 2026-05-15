@@ -1,0 +1,16 @@
+# OpenClaw internal
+.openclaw/
+
+# Node modules
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# ZIP archives (keep docs only)
+*.zip

@@ -1,0 +1,32 @@
+# Blueprint — Index Route
+
+## Objective
+Landing/redirect route. Redirects authenticated users to /dashboard.
+
+## Source path
+`apps/frontend/src/routes/`
+
+## File structure
+```
+routes/
+  index.tsx (15 lines)
+```
+
+### File descriptions
+- **`index.tsx`** — 15 lines
+
+## Implementation status
+### Selesai
+- [x] Directory structure — 1 files, 15 total lines
+- [x] `index.tsx` — 15 lines
+
+### Belum / pending
+- Tidak ada item pending.
+
+## Design Token
+- Ikuti token canonical di `frontend/UI-REFERENCE.md`: Geist Variable, Tailwind CSS v4, OKLCH CSS variables, `@theme inline`, `--radius`, dan token OpenCRM `--ocm-*`.
+- Jangan buat palet, radius, font, atau spacing baru. Backend/database/shared hanya boleh mengirim status/tone semantic seperti `success`, `warning`, `danger`, atau `neutral`.
+
+## Design System
+- Gunakan design system OpenCRM dari `frontend/UI-REFERENCE.md` dan scope sidebar dari `frontend/NAVIGATION-SCOPE.md`.
+- Frontend memakai shadcn/Radix, lucide-react, dan kelas `ocm-*`; backend/database/shared mendukungnya lewat payload stabil tanpa mengarang UI baru.

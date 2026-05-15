@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "updatedAt": "2026-05-14T21:25:53.680Z",
+  "entries": {
+    "memory:memory/2026-05-15.md:9:18": {
+      "key": "memory:memory/2026-05-15.md:9:18",
+      "path": "memory/2026-05-15.md",
+      "startLine": 9,
+      "endLine": 18,
+      "source": "memory",
+      "snippet": "- Grouping pesan diperhalus jadi content-type-aware: text tetap compact, image/video hanya group jika ada caption, document/audio/location dan interactive/template tidak dipaksa compact grouping, dan reply message lebih konservatif. - `MessageItem.tsx` sekarang membedakan treatment bubble/card untuk text, visual media, attachment-like, dan interactive/template; spacing card-like dibuat lebih longgar. - Route inbox kini memakai optimistic local outgoing messages lewat `localOutgoingMap`, lalu menggabungkannya dengan pesan API agar status `sending`/`failed` benar-benar terlihat di thread. - `ChatWindow.tsx` menerima `externalMessages` agar timeline route-level bisa merender merged API + local",
+      "recallCount": 5,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 5,
+      "maxScore": 1,
+      "firstRecalledAt": "2026-05-14T20:46:23.079Z",
+      "lastRecalledAt": "2026-05-14T21:25:53.680Z",
+      "queryHashes": [
+        "737e717ece5e",
+        "3b84e37db30a",
+        "8ceb9cfbadb1",
+        "ab320c96c699",
+        "85891cc763e8"
+      ],
+      "recallDays": [
+        "2026-05-15"
+      ],
+      "conceptTags": [
+        "content-type-aware",
+        "image/video",
+        "document/audio/location",
+        "interactive/template",
+        "messageitem.tsx",
+        "bubble/card",
+        "attachment-like",
+        "card-like"
+      ]
+    },
+    "memory:memory/2026-05-15.md:43:53": {
+      "key": "memory:memory/2026-05-15.md:43:53",
+      "path": "memory/2026-05-15.md",
+      "startLine": 43,
+      "endLine": 53,
+      "source": "memory",
+      "snippet": "- `MessageItem.tsx` sekarang membedakan treatment bubble/card untuk text, visual media, attachment-like, dan interactive/template; spacing card-like dibuat lebih longgar. - Route inbox kini memakai optimistic local outgoing messages lewat `localOutgoingMap`, lalu menggabungkannya dengan pesan API agar status `sending`/`failed` benar-benar terlihat di thread. - `ChatWindow.tsx` menerima `externalMessages` agar timeline route-level bisa merender merged API + local optimistic messages. - `MessageItem.tsx` kini menampilkan nuance status outgoing yang lebih realistis: label/ikon `Sending` dan `Failed`, sambil tetap mempertahankan delivered/read checks untuk pesan yang sudah settle. - Semua verifi",
+      "recallCount": 5,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 5,
+      "maxScore": 1,
+      "firstRecalledAt": "2026-05-14T20:46:23.079Z",
+      "lastRecalledAt": "2026-05-14T21:25:53.680Z",
+      "queryHashes": [
+        "737e717ece5e",
+        "3b84e37db30a",
+        "8ceb9cfbadb1",
+        "ab320c96c699",
+        "85891cc763e8"
+      ],
+      "recallDays": [
+        "2026-05-15"
+      ],
+      "conceptTags": [
+        "messageitem.tsx",
+        "bubble/card",
+        "attachment-like",
+        "interactive/template",
+        "card-like",
+        "benar-benar",
+        "chatwindow.tsx",
+        "route-level"
+      ]
+    },
+    "memory:memory/2026-05-15.md:24:30": {
+      "key": "memory:memory/2026-05-15.md:24:30",
+      "path": "memory/2026-05-15.md",
+      "startLine": 24,
+      "endLine": 30,
+      "source": "memory",
+      "snippet": "- `MessageItem.tsx` sekarang membedakan treatment bubble/card untuk text, visual media, attachment-like, dan interactive/template; spacing card-like dibuat lebih longgar. - Route inbox kini memakai optimistic local outgoing messages lewat `localOutgoingMap`, lalu menggabungkannya dengan pesan API agar status `sending`/`failed` benar-benar terlihat di thread. - `ChatWindow.tsx` menerima `externalMessages` agar timeline route-level bisa merender merged API + local optimistic messages. - `MessageItem.tsx` kini menampilkan nuance status outgoing yang lebih realistis: label/ikon `Sending` dan `Failed`, sambil tetap mempertahankan delivered/read checks untuk pesan yang sudah settle. - Semua verifi",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1,
+      "maxScore": 1,
+      "firstRecalledAt": "2026-05-14T20:46:23.079Z",
+      "lastRecalledAt": "2026-05-14T20:46:23.079Z",
+      "queryHashes": [
+        "737e717ece5e"
+      ],
+      "recallDays": [
+        "2026-05-15"
+      ],
+      "conceptTags": [
+        "messageitem.tsx",
+        "bubble/card",
+        "attachment-like",
+        "interactive/template",
+        "card-like",
+        "benar-benar",
+        "chatwindow.tsx",
+        "route-level"
+      ]
+    },
+    "memory:memory/2026-05-15.md:74:77": {
+      "key": "memory:memory/2026-05-15.md:74:77",
+      "path": "memory/2026-05-15.md",
+      "startLine": 74,
+      "endLine": 77,
+      "source": "memory",
+      "snippet": "- Normalisasi payload detail conversation diperluas untuk `content_attributes` / `additional_attributes` / `media`, sehingga pesan non-text lebih siap mengikuti parity frontend utama tanpa build/test dulu. - Refactor fondasi chat dimulai dengan modul shared baru `apps/frontend/src/lib/chat.ts` untuk type/helper bersama: normalisasi conversation/message, inferensi intent, filter provider WhatsApp, dedupe UI messages, dan grouping helper untuk bubble message. - `src/routes/_app/chat.tsx` dan `src/routes/_app/conversations/$conversationId.tsx` sekarang mulai mengonsumsi helper shared tersebut, jadi duplikasi logic inti chat berkurang tanpa menyentuh guardrail build/lint/test.",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1,
+      "maxScore": 1,
+      "firstRecalledAt": "2026-05-14T21:03:47.903Z",
+      "lastRecalledAt": "2026-05-14T21:03:47.903Z",
+      "queryHashes": [
+        "00512412548b"
+      ],
+      "recallDays": [
+        "2026-05-15"
+      ],
+      "conceptTags": [
+        "content-attributes",
+        "additional-attributes",
+        "non-text",
+        "build/test",
+        "apps/frontend/src/lib/chat.ts",
+        "type/helper",
+        "conversation/message",
+        "src/routes"
+      ]
+    },
+    "memory:memory/2026-05-15.md:69:75": {
+      "key": "memory:memory/2026-05-15.md:69:75",
+      "path": "memory/2026-05-15.md",
+      "startLine": 69,
+      "endLine": 75,
+      "source": "memory",
+      "snippet": "- `src/routes/_app/conversations/$conversationId.tsx` kini juga mem-broadcast send sukses dan hasil `suggestReply()` ke shared socket bus, bukan hanya menerima event. - Detail route conversation sekarang punya optimistic outgoing sync minimal: bubble lokal langsung muncul dengan status `sending`, berubah ke `failed` bila request gagal, dibersihkan saat event delivered dengan konten cocok masuk, dan status label `Sending` / `Failed` ikut dirender di bubble outgoing. - `loadMessages()` pada detail route tetap mempertahankan local failed optimistic messages agar kegagalan kirim tetap terlihat setelah refresh data API. - Consistency pass untuk route detail conversation diterapkan: tampilan pesan",
+      "recallCount": 2,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 2,
+      "maxScore": 1,
+      "firstRecalledAt": "2026-05-14T21:03:47.903Z",
+      "lastRecalledAt": "2026-05-14T21:10:57.942Z",
+      "queryHashes": [
+        "00512412548b",
+        "3b84e37db30a"
+      ],
+      "recallDays": [
+        "2026-05-15"
+      ],
+      "conceptTags": [
+        "src/routes",
+        "app/conversations",
+        "conversationid.tsx",
+        "mem-broadcast",
+        "src",
+        "routes",
+        "app",
+        "conversations"
+      ]
+    },
+    "memory:memory/2026-05-15.md:1:10": {
+      "key": "memory:memory/2026-05-15.md:1:10",
+      "path": "memory/2026-05-15.md",
+      "startLine": 1,
+      "endLine": 10,
+      "source": "memory",
+      "snippet": "# 2026-05-15 - Lanjutan rebuild frontend OpenCRM inbox/chat di staging app: `/home/ubuntu/.openclaw/workspace/opencrm-app/apps/frontend`. - Inbox route (`src/routes/_app/chat.tsx`) kini punya timeline activity notes yang lebih kaya: AI mode enable/disable, send pending/success/failure, retry restore notes, dan quick action notes. - `ChatWindow.tsx` ditingkatkan dengan taxonomy event note (`toggle`, `pending`, `success`, `warning`, `note`), icon subtle notes, dan perbaikan bug internal pada discriminator `kind` vs jenis note serta callback `map(..., index)`. - Composer route-level sekarang menyimpan `failedDraft` dan menyediakan banner retry untuk memulihkan draft gagal tanpa menulis ulang.",
+      "recallCount": 4,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 3.987775970576142,
+      "maxScore": 1,
+      "firstRecalledAt": "2026-05-14T21:03:47.903Z",
+      "lastRecalledAt": "2026-05-14T21:25:53.680Z",
+      "queryHashes": [
+        "00512412548b",
+        "8ceb9cfbadb1",
+        "ab320c96c699",
+        "85891cc763e8"
+      ],
+      "recallDays": [
+        "2026-05-15"
+      ],
+      "conceptTags": [
+        "inbox/chat",
+        "home/ubuntu",
+        "src/routes",
+        "app/chat.tsx",
+        "enable/disable",
+        "pending/success/failure",
+        "chatwindow.tsx",
+        "route-level"
+      ]
+    },
+    "memory:memory/2026-05-15.md:74:80": {
+      "key": "memory:memory/2026-05-15.md:74:80",
+      "path": "memory/2026-05-15.md",
+      "startLine": 74,
+      "endLine": 80,
+      "source": "memory",
+      "snippet": "- Normalisasi payload detail conversation diperluas untuk `content_attributes` / `additional_attributes` / `media`, sehingga pesan non-text lebih siap mengikuti parity frontend utama tanpa build/test dulu. - Refactor fondasi chat dimulai dengan modul shared baru `apps/frontend/src/lib/chat.ts` untuk type/helper bersama: normalisasi conversation/message, inferensi intent, filter provider WhatsApp, dedupe UI messages, dan grouping helper untuk bubble message. - `src/routes/_app/chat.tsx` dan `src/routes/_app/conversations/$conversationId.tsx` sekarang mulai mengonsumsi helper shared tersebut, jadi duplikasi logic inti chat berkurang tanpa menyentuh guardrail build/lint/test. - Parity media/rep",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1,
+      "maxScore": 1,
+      "firstRecalledAt": "2026-05-14T21:10:57.942Z",
+      "lastRecalledAt": "2026-05-14T21:10:57.942Z",
+      "queryHashes": [
+        "3b84e37db30a"
+      ],
+      "recallDays": [
+        "2026-05-15"
+      ],
+      "conceptTags": [
+        "content-attributes",
+        "additional-attributes",
+        "non-text",
+        "build/test",
+        "apps/frontend/src/lib/chat.ts",
+        "type/helper",
+        "conversation/message",
+        "src/routes"
+      ]
+    },
+    "memory:memory/2026-05-15.md:29:37": {
+      "key": "memory:memory/2026-05-15.md:29:37",
+      "path": "memory/2026-05-15.md",
+      "startLine": 29,
+      "endLine": 37,
+      "source": "memory",
+      "snippet": "- Consistency pass inbox dilanjutkan agar header/context memakai merged messages, bukan API-only: preview header sekarang langsung mengikuti optimistic local outgoing dengan wording `(Mengirim...)` dan `(Gagal terkirim)`, AI intent/banner lebih sinkron ke last merged message, dan message context count memakai `selectedMergedMessages.length`. - Conversation list realism ditingkatkan: `chat.tsx` kini mengirim override preview/time/timestamp berbasis `localOutgoingMap`, sehingga panel kiri bisa langsung menampilkan preview optimistic, warna status hint sending/failed, dan sorting `last_activity` tidak terasa stale. - `ConversationList.tsx` sekarang merender preview row, time label, serta badge",
+      "recallCount": 3,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 3,
+      "maxScore": 1,
+      "firstRecalledAt": "2026-05-14T21:19:03.113Z",
+      "lastRecalledAt": "2026-05-14T21:25:53.680Z",
+      "queryHashes": [
+        "8ceb9cfbadb1",
+        "ab320c96c699",
+        "85891cc763e8"
+      ],
+      "recallDays": [
+        "2026-05-15"
+      ],
+      "conceptTags": [
+        "header/context",
+        "api-only",
+        "intent/banner",
+        "selectedmergedmessages.length",
+        "chat.tsx",
+        "preview/time/timestamp",
+        "sending/failed",
+        "last-activity"
+      ]
+    }
+  }
+}
