@@ -1,0 +1,28 @@
+{
+  "name": "@umkmate/agent-1-biver",
+  "version": "0.1.0",
+  "description": "UMKMate Biver Agent — Landing page creation and Doku payment activation via Biver.id API",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "pino": "9.5.0",
+    "pino-pretty": "13.0.0",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.0",
+    "typescript": "5.7.2"
+  },
+  "keywords": ["umkmate", "biver", "openclaw", "landing-page", "doku-payment"],
+  "license": "UNLICENSED",
+  "private": true
+}

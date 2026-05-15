@@ -97,3 +97,19 @@ Add whatever helps you do your job. This is your cheat sheet.
 - Special Track: Doku MCP — monitoring transaksi real-time tanpa login dashboard
 - Biaya operasional: ~Rp18.000/bulan (Biver + Repliz) + budget iklan sesuai UMKM
 - Demo: 47 detik end-to-end, live terminal log + stopwatch
+
+### UMKMate Agent 1 — Biver Agent (Landing Page + Payment)
+
+- Lokasi workspace: `/home/ubuntu/.openclaw/workspace/umkmate/agent-1-biver/`
+- Spec/requirements: `~/.kiro/specs/umkmate-biver-agent/requirements.md`
+- Config: `~/.kiro/specs/umkmate-biver-agent/.config.kiro`
+- Tool type: OpenClaw skill/tool integration
+- Runtime: Node.js 22, TypeScript
+- API target: Biver.id REST API (`biver.id/docs`)
+- Payment: Doku (QRIS + bank transfer) — native Biver integration
+- Input: BusinessContext `{ business_name, product_description, price, target_audience?, photo_url? }`
+- Output: AgentResult `{ lp_url, payment_active, doku_merchant_id, status }`
+- Error handling: retry 1x (2s delay) → fallback WhatsApp link → notify UMKM via WA
+- Audit: file-based log with correlation_id per invocation
+- Downstream consumers: Meta Ads MCP (Agent 2), Repliz API (Agent 3), Doku MCP (Agent 4)
+- Status: Requirements phase — 9 requirements defined, awaiting design/tasks
