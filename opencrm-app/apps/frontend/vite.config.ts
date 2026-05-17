@@ -37,7 +37,7 @@ export default defineConfig({
 	},
 	// @ts-expect-error
 	plugins: [
-		devtools({ eventBusConfig: { enabled: false } }),
+		devtools(),
 		nitro({
 			preset: 'node',
 			devServer: {

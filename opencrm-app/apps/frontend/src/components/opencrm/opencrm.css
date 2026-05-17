@@ -1,4 +1,3 @@
-css
 .ocm-shell {
 	--ocm-bg: var(--background);
 	--ocm-surface: color-mix(in oklab, var(--card) 92%, var(--background) 8%);
