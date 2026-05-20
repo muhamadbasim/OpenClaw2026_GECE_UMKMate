@@ -4,6 +4,11 @@
 # Node modules
 node_modules/
 
+# Build artifacts
+dist/
+*.js.map
+*.d.ts.map
+
 # Environment / secrets
 .env
 .env.*
@@ -14,3 +19,10 @@ Thumbs.db
 
 # ZIP archives (keep docs only)
 *.zip
+
+# Sub-projects with their own git repos
+cerita-basim/
+
+# Lock files (each sub-project manages its own)
+package-lock.json
+bun.lock

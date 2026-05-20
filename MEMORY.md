@@ -337,3 +337,291 @@ bun run dev:worker   # pg-boss queue worker
 | 09 Dashboard | ✅ | 6 halaman SSR + monitoring summary |
 
 Blueprint sudah dijalankan dari ujung ke ujung. Untuk production deployment tinggal: isi `.env` dengan kredensial Meta + KIE asli, jalankan systemd service per TECHSTACK §Deployment layout, taruh Caddy di depan untuk TLS + KIE callback ingress.
+
+
+### Repository split — 2026-05-18
+
+Atas permintaan Tuan, project dipisah menjadi 2 repo independen di GitHub `muhamadbasim`:
+
+| Repo | URL | Visibility | Default branch | Initial commit |
+|------|-----|------------|----------------|----------------|
+| `meta-ads-dev` | https://github.com/muhamadbasim/meta-ads-dev | private | main | `6229585` |
+| `opencrm-app` | https://github.com/muhamadbasim/opencrm-app | private | main | `075bd04` |
+
+Setiap folder sekarang punya `.git/` sendiri dengan remote `origin` masing-masing. Repo lama `OpenClaw2026_GECE_UMKMate` dibiarkan (tidak dihapus) — di sana masih ada PR `#1` yang sudah saya buat sebelum split.
+
+Cara push update kedepannya:
+- Untuk meta-ads-dev: edit di `/home/ubuntu/.openclaw/workspace/meta-ads-dev`, lalu `git add -A && git commit && git push`
+- Untuk opencrm-app: edit di `/home/ubuntu/.openclaw/workspace/opencrm-app`, lalu `git add -A && git commit && git push`
+
+Workspace root `/home/ubuntu/.openclaw/workspace/.git` sekarang melihat folder anak (yang punya `.git` sendiri) sebagai untracked submodule-like — abaikan saja, atau tambahkan ke `.gitignore` workspace root kalau ingin bersih.
+
+
+## 2026-05-19
+
+### Cerita Basim — Product Development Workflow Selesai (Phase 1–4)
+
+Basim meminta build portofolio + blog personal di domain `cerita.basim.id`. Workflow product development dijalankan lengkap (Market Research → PRFAQ → PRD → Prototype) dalam mode Full Approval lalu Streamlined.
+
+**Produk:** Cerita Basim — satu rumah untuk karya project dan cerita panjang, dengan komentar dimoderasi, reaksi ringan, dan newsletter. Gratis selamanya, tanpa paywall/iklan.
+
+**Target user:** Profesional umum (bukan hanya developer). Pembaca: recruiter, klien, sesama profesional, audiens umum.
+
+**Domain:** `cerita.basim.id` (sudah ada di Cloudflare)
+
+**Stack (final, justified vs AWS-native):**
+- Framework: Astro 5 (zero-JS by default, content collections, islands)
+- Hosting: Cloudflare Pages (unlimited free, 300+ POPs)
+- Database: Cloudflare D1 (SQLite, 5GB free)
+- KV: Cloudflare KV (reaksi counter, rate-limit, cache)
+- Backend: Cloudflare Workers (via @astrojs/cloudflare adapter)
+- Email: Resend (3k/bulan free)
+- Auth admin: Cloudflare Access (magic link, gratis <50 user)
+- Anti-spam: Cloudflare Turnstile
+- Analytics: Cloudflare Web Analytics (cookieless)
+- Storage: Cloudflare R2 (image + backup)
+
+**Justifikasi Cloudflare vs AWS:** Domain sudah di Cloudflare, user explicit pilih Astro+Cloudflare, free tier ~10× headroom vs AWS Free Tier untuk personal blog. Migratable ke AWS bila scale melonjak.
+
+### Dokumen yang dihasilkan (Phase 1–3)
+
+| File | Lokasi | Isi |
+|------|--------|-----|
+| Market Research | `/home/ubuntu/documents/MarketResearch_CeritaBasim_2026-05-19.html` | TAM/SAM/SOM, 5 kompetitor, pain points, brand draft |
+| PRFAQ | `/home/ubuntu/documents/PRFAQ_CeritaBasim_2026-05-19.html` | Press release + 8 FAQ eksternal + 8 FAQ internal + 6 tenets |
+| PRD | `/home/ubuntu/documents/PRD_CeritaBasim_2026-05-19.html` | 46 requirements EARS, 7 user stories, architecture, data model, API surface, 14 screen inventory |
+| Requirements spec | `/home/ubuntu/.kiro/specs/cerita-basim/requirements.md` | 9 requirement groups, EARS format, Kiro-compliant |
+| Design spec | `/home/ubuntu/.kiro/specs/cerita-basim/design.md` | Architecture, data models, flows, correctness properties, testing strategy |
+| Dashboard | `/home/ubuntu/documents/ProjectDashboard_CeritaBasim_2026-05-19.html` | Progress tracker |
+
+### Prototype (Phase 4) — 14 screen HTML interaktif
+
+| # | Screen | File |
+|---|--------|------|
+| 1 | Home | `Screen_Home_CeritaBasim_2026-05-19.html` |
+| 2 | Karya Index | `Screen_KaryaIndex_CeritaBasim_2026-05-19.html` |
+| 3 | Karya Detail | `Screen_KaryaDetail_CeritaBasim_2026-05-19.html` |
+| 4 | Cerita Index | `Screen_CeritaIndex_CeritaBasim_2026-05-19.html` |
+| 5 | Cerita Detail | `Screen_CeritaDetail_CeritaBasim_2026-05-19.html` |
+| 6 | Tentang | `Screen_Tentang_CeritaBasim_2026-05-19.html` |
+| 7 | Subscribe | `Screen_Subscribe_CeritaBasim_2026-05-19.html` |
+| 8 | Subscribe Thanks | `Screen_SubscribeThanks_CeritaBasim_2026-05-19.html` |
+| 9 | 404 | `Screen_404_CeritaBasim_2026-05-19.html` |
+| 10 | Admin Login | `Screen_AdminLogin_CeritaBasim_2026-05-19.html` |
+| 11 | Admin Dashboard | `Screen_AdminDashboard_CeritaBasim_2026-05-19.html` |
+| 12 | Admin Moderation | `Screen_AdminModeration_CeritaBasim_2026-05-19.html` |
+| 13 | Admin Subscribers | `Screen_AdminSubscribers_CeritaBasim_2026-05-19.html` |
+| 14 | Admin Dispatch | `Screen_AdminDispatch_CeritaBasim_2026-05-19.html` |
+
+Supporting files:
+- `cerita-basim.css` — shared stylesheet (27KB, Editorial Indonesian-warm)
+- `DesignSystem_CeritaBasim_2026-05-19.html` — visual reference
+- `ScreenIndex_CeritaBasim_2026-05-19.html` — navigation hub
+- `_manifest.txt` — screen manifest
+
+**Brand direction:** Editorial Indonesian-warm. Palette: sand #f6f1e7, ink #1b1410, terracotta #c2410c, forest #1b3b2f, saffron #b58105. Typography: Fraunces (display) + DM Sans (body) + JetBrains Mono (code).
+
+**Interaktivitas prototype:**
+- Dark mode toggle (localStorage persisted, semua screen)
+- Komentar form: Turnstile mock, submit simulasi, pending toast, optimistic append
+- Reaksi: toggle, counter update, bounce animation
+- Filter pills (Karya + Cerita): client-side instant filter + empty state
+- Search (Cerita index): real-time text filter
+- Subscribe: double opt-in flow (form → Turnstile → thanks page)
+- Admin Dispatch: real-time progress bar simulasi dengan log
+- Modal (Subscribers): open/close via X, backdrop, Escape key
+- Reading progress bar + TOC active highlight on scroll
+- Responsive: desktop, tablet, mobile breakpoints
+- Accessibility: skip-to-main, focus-visible, ARIA labels, min 44px touch targets
+
+### Implementasi Astro — Dipindah ke OpenClaw Workspace
+
+- Project dipindahkan ke: `/home/ubuntu/.openclaw/workspace/cerita-basim/`
+- Semua dokumen prototype juga dipindah ke subfolder `documents/` di dalamnya
+- README.md dibuat sebagai entrypoint untuk agent OpenClaw
+- File yang sudah ada (39 total):
+  - Config: `package.json`, `astro.config.mjs`, `tsconfig.json`, `wrangler.toml`, `.gitignore`, `.dev.vars.example`
+  - Public: `favicon.svg`, `robots.txt`
+  - Migration: `0001_init.sql` (4 tabel: comments, trusted_emails, subscribers, dispatches)
+  - Content schema: `src/content/config.ts` (posts + projects collection)
+  - Sample content: 1 post (`pindah-dari-medium.mdx`), 2 projects (`penjaja.mdx`, `lurah.mdx`)
+  - Lib (8 file): `db.ts`, `kv.ts`, `crypto.ts`, `turnstile.ts`, `spam.ts`, `resend.ts`, `markdown.ts`, `access.ts`
+  - Styles: `src/styles/global.css` (design tokens + reset)
+  - Types: `src/env.d.ts` (Cloudflare runtime bindings)
+  - Documents: 22 prototype HTML + 1 CSS + 1 manifest
+- **Status: scaffold + lib + content seeded. Belum install deps, belum ada layout/pages/API.**
+- **Langkah selanjutnya:** `bun install` → layout components → pages → API endpoints → deploy
+
+### Langkah selanjutnya untuk implementasi
+
+1. Install dependencies: `bun install` (atau `npm install` kalau bun registry masih bermasalah)
+2. Buat `wrangler.toml` (D1 binding, KV binding, R2 binding)
+3. Buat `src/content/config.ts` (content collection schema untuk posts + projects)
+4. Buat `src/styles/global.css` (port dari `cerita-basim.css` prototype)
+5. Buat layout components (Header, Footer, ThemeToggle)
+6. Buat halaman static (Home, Karya, Cerita, Tentang, Subscribe, 404)
+7. Buat API endpoints (comments, reactions, subscribe, admin)
+8. Buat D1 migration (`migrations/0001_init.sql`)
+9. Buat lib helpers (db, kv, crypto, turnstile, spam, resend, markdown, access)
+10. Test + deploy ke Cloudflare Pages
+
+### Catatan penting
+
+- Semua dokumen prototype di `/home/ubuntu/documents/` — bisa dibuka di browser sebagai referensi visual saat implementasi
+- Kiro spec di `~/.kiro/specs/cerita-basim/` — bisa dipakai Kiro untuk guided implementation
+- Project Astro di `/home/ubuntu/cerita-basim/` — ini yang akan jadi repo production
+- Model bisnis: gratis sepenuhnya, $0/bulan operasional
+- Nama brand: "Cerita Basim" (working name, sesuai domain)
+
+
+### Cerita Basim — DEPLOYED to production 2026-05-19
+
+**Live di:** https://cerita.basim.id ✅
+**Pages preview:** https://cerita-basim.pages.dev
+**Repo (public):** https://github.com/muhamadbasim/cerita-basim
+
+**Cloudflare resources created:**
+- D1 database `cerita-basim-db` — id `3019e117-c519-487d-bc05-e68e7bafef67` (4 tables migrated)
+- KV namespace `cerita-basim-kv` — id `97d6c3df93b4476399d5e1bc4485dc0d`
+- R2 bucket `cerita-basim-assets`
+- Pages project `cerita-basim` (project id `45b25029-03a7-4c39-9805-4072bb59be0f`)
+- Custom domain `cerita.basim.id` bound (CNAME → cerita-basim.pages.dev, proxied)
+- Zone basim.id id: `6fca9e22ac3e997db76ea6775dd05249`
+- Account id: `cbc57ab3d897a8ec18bf1323218b3af8`
+
+**Smoke tests verified:**
+- ✅ `GET /` returns 200 with correct `<title>` (Karya, cerita, & pembaca · Cerita Basim)
+- ✅ `GET /api/reactions/pindah-dari-medium` returns JSON with 5 emoji counts (KV reachable)
+- ✅ `GET /rss.xml` returns valid RSS 2.0 with Indonesian content
+
+**Env vars set (via Cloudflare API):**
+- SITE_URL: https://cerita.basim.id (plain)
+- ADMIN_EMAIL: basim@cerita.basim.id (plain)
+- ENCRYPTION_KEY, ENCRYPTION_SALT (secret) — generated random hex
+- TURNSTILE_SECRET (secret, placeholder dummy key for dev) — Basim perlu update dengan key real dari Cloudflare Turnstile dashboard
+- RESEND_API_KEY (secret, kosong) — Basim perlu daftar di resend.com dan tambah key
+
+**API token kept by user.** Aku tidak menyimpan token di file di workspace — token hanya dipakai sekali untuk deploy lewat env var inline.
+
+**Remaining manual steps untuk Basim:**
+1. Buat Cloudflare Turnstile widget di dashboard → ambil Site Key untuk frontend, Secret Key untuk env var
+2. Daftar Resend.com → verify domain cerita.basim.id (DNS records SPF/DKIM/DMARC) → set RESEND_API_KEY
+3. (Opsional) Cloudflare Access policy untuk `/admin/*` paths — Zero Trust → Applications
+
+**Auto-deploy on git push:** project belum connect ke GitHub repo lewat Pages dashboard. Saat ini deploy via CLI (`wrangler pages deploy dist`). Untuk auto-deploy:
+- Buka project di dashboard → Settings → Builds & deployments → Connect to Git → pilih muhamadbasim/cerita-basim
+- Build command: `bun run build`
+- Output: `dist`
+- Atau: keep manual deploy via CLI (lebih kontrol, no GitHub Action limit)
+
+
+### Cerita Basim — Turnstile integrated 2026-05-19
+
+User memberikan Cloudflare Turnstile credentials:
+- Site key (public): `0x4AAAAAADSLzp6yl8WQnFBT`
+- Secret key: `0x4AAAAAADSLzv9pEEYffFcXxJIkUn7j-Xo` (set sebagai `TURNSTILE_SECRET` di Pages env vars)
+
+**Yang dilakukan:**
+1. Set `PUBLIC_TURNSTILE_SITE_KEY` (plain) dan `TURNSTILE_SECRET` (secret) via Cloudflare API PATCH ke Pages project.
+2. Buat komponen `src/components/newsletter/SubscribeFormReal.astro` — real Turnstile widget dengan submit button yang disabled sampai token diverifikasi.
+3. Update `src/pages/subscribe/index.astro` untuk pakai komponen baru.
+4. Build dengan env var `PUBLIC_TURNSTILE_SITE_KEY` di-inject saat build time (Astro auto-expose `PUBLIC_*` ke client bundle).
+5. Deploy via wrangler — verified `data-sitekey` dan `turnstile/v0/api.js` ter-embed di production HTML.
+
+**Verifikasi:**
+- `curl https://cerita.basim.id/subscribe/` mengembalikan HTML dengan `data-sitekey="0x4AAAAAADSLzp6yl8WQnFBT"` ✅
+- Script `https://challenges.cloudflare.com/turnstile/v0/api.js` di-load ✅
+- Server-side verify di `lib/turnstile.ts` akan reject submission tanpa token valid (Cloudflare API verify)
+
+**Commit:** `4bb3875` di `main` branch, dipush ke github.com/muhamadbasim/cerita-basim.
+
+**Build chain saat ini:**
+1. Edit code lokal di `/home/ubuntu/.openclaw/workspace/cerita-basim/`
+2. `git add -A && git commit -m "..." && git push` (otomatis tracked di GitHub)
+3. `PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAADSLzp6yl8WQnFBT bun run build` — build Astro dengan client env var
+4. `wrangler pages deploy dist --project-name=cerita-basim --branch=main` (env: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`)
+5. Cloudflare propagation ~5-10 detik, lalu live di https://cerita.basim.id
+
+**Yang masih outstanding:**
+1. Resend (email) — `RESEND_API_KEY` masih kosong; subscribe akan jalan sampai Resend dipanggil, lalu warning di Worker log "no_api_key". Subscriber tetap masuk D1 dengan status `unconfirmed` tapi email konfirmasi tidak terkirim.
+2. Cloudflare Access — belum di-set untuk `/admin/*`.
+3. Auto-deploy — Pages project belum connect ke GitHub (saat ini deploy via CLI).
+
+
+### Cerita Basim — Resend integrated 2026-05-19
+
+User memberikan Resend API key: `re_Ebqh1CYJ_G32XrKarRT6CNNpE9GA2iqqR`. Key adalah **send-only** (restricted) — bisa kirim email tapi tidak bisa manage domains.
+
+**Yang dilakukan:**
+1. Set `RESEND_API_KEY` (secret) dan `EMAIL_FROM=Cerita Basim <onboarding@resend.dev>` (plain) di Pages env vars.
+2. Refactor `src/pages/api/subscribe/index.ts` dan `src/pages/api/admin/dispatch/index.ts` untuk pakai `env.EMAIL_FROM` (configurable).
+3. Update `src/env.d.ts` dengan `EMAIL_FROM` field.
+4. Build + deploy.
+
+**Mengapa pakai sandbox sender (`onboarding@resend.dev`)?**
+Domain `cerita.basim.id` belum di-verify di Resend (test send dengan `from: hai@cerita.basim.id` mengembalikan `403 validation_error`). Sambil menunggu domain verified, pakai sandbox sender Resend supaya email tetap bisa terkirim.
+
+**Verifikasi end-to-end:**
+- Resend direct API call dengan sender sandbox: `id=1e513ba9-2616-49ef-9f82-6ed558059f7d` ✅ email terkirim
+- Subscribe endpoint dengan token invalid: `{"error":"verification_failed"}` ✅ Turnstile enforce
+- Subscribe endpoint dengan token valid (browser submission required): butuh widget render
+
+**Untuk pakai sender custom `hai@cerita.basim.id`:**
+1. Login ke resend.com dashboard
+2. Domains → Add Domain → `cerita.basim.id`
+3. Resend kasih DNS records (SPF, DKIM, DMARC) — tambahkan ke DNS Cloudflare zone basim.id
+4. Tunggu propagation, klik Verify di Resend
+5. Update `EMAIL_FROM` di Cloudflare Pages env vars: `Cerita Basim <hai@cerita.basim.id>`
+6. Trigger redeploy
+
+**Commit:** `d2e487f` di main.
+
+**Outstanding setup:**
+1. Verify domain `cerita.basim.id` di Resend dashboard (manual, butuh login Resend)
+2. Cloudflare Access untuk `/admin/*` (opsional)
+3. Auto-deploy on git push (connect repo di Pages dashboard)
+
+**Production status saat ini:**
+- ✅ Site live di https://cerita.basim.id
+- ✅ Static pages prerendered
+- ✅ Komentar API + reactions API ready (D1 + KV terhubung)
+- ✅ Subscribe flow dengan Turnstile widget + Resend (sandbox sender)
+- ⚠️ Email akan terkirim dari `onboarding@resend.dev` sampai domain verified
+- ⚠️ Admin pages UI belum di-build (API endpoint sudah, tapi belum ada halaman frontend admin)
+
+
+## 2026-05-20
+
+### Konsolidasi `cerita-basim` ke workspace OpenClaw
+
+- Basim minta `cerita-basim` dirapikan ke `/home/ubuntu/.openclaw/workspace/cerita-basim/` agar bisa coding dari OpenClaw.
+- Sebelumnya ada **dua salinan** yang sudah divergen:
+  - `/home/ubuntu/.openclaw/workspace/cerita-basim/` — repo git resmi (origin/main), `wrangler.toml` produksi (D1 + KV + R2), file paling baru.
+  - `/home/ubuntu/cerita-basim/` — salinan longgar tanpa git, `wrangler.toml` local-dev placeholder, tapi punya beberapa item unik.
+- Strategi: **additive merge** ke workspace (kanonis), arsipkan yang konflik, hapus salinan longgar.
+
+### Yang di-merge ke workspace
+- `tests/` (vitest suite untuk api + integration — workspace belum punya)
+- `src/styles/comments.css`
+- `vitest.config.ts`
+
+### Yang diarsipkan (tidak di-merge, butuh review)
+Disimpan di `cerita-basim/.archive-from-home-2026-05-20/conflicts/` (git-ignored):
+- `markdown.ts` + `markdown.test.ts` — versi rumah lebih ketat (escape HTML, regex non-greedy untuk hindari ReDoS). Versi git lebih permisif.
+- `CommentForm.tsx` / `CommentList.tsx` (+ tests) — varian React; workspace pakai `.astro`.
+- `wrangler.local-dev.toml` — wrangler.toml lama dengan placeholder local-dev. Jangan timpa yang produksi.
+
+### Yang dibuang
+- `node_modules/`, `dist/`, `.astro/`, `.wrangler/`, `package-lock.json` (workspace pakai bun lockfile). Re-create via `bun install`.
+
+### Setelah merge
+- `/home/ubuntu/cerita-basim/` dihapus.
+- `git status` di workspace bersih: hanya `.gitignore` (tambah ignore `.archive-from-home-*/`), `tests/`, `src/styles/comments.css`, dan `vitest.config.ts` yang baru.
+- Commit yang sudah ada di branch `main` tidak terganggu.
+
+### Next steps yang disarankan
+1. `cd /home/ubuntu/.openclaw/workspace/cerita-basim && bun install`
+2. Review file di `.archive-from-home-2026-05-20/conflicts/`. Kalau perubahan di `markdown.ts` versi rumah lebih bagus (escape HTML eksplisit), apply manual lalu jalankan test-nya.
+3. Setelah yakin tidak ada yang kelewat: `rm -rf .archive-from-home-2026-05-20`.
+4. Putuskan tests baru mau di-commit ke branch sendiri atau langsung ke `main`.
+- TOOLS.md diupdate dengan struktur folder, wrangler bindings, dan workflow command untuk Cerita Basim.

@@ -488,3 +488,227 @@ xdg-open http://localhost:3020/dashboard
 ```
 
 **Test summary:** 55/55 pass across 8 test files. Build clean. Live verified pada `:3020` dengan no-creds path (copy/rules/video/dashboard) dan dengan fake-creds path sebelumnya untuk Meta error pipeline (auth halt + audit + state flip).
+
+
+## Cerita Basim — Personal Portfolio + Blog
+
+### Lokasi & artifact
+
+- **Workspace folder (canonical):** `/home/ubuntu/.openclaw/workspace/cerita-basim/`
+- **Dokumen product workflow:** `/home/ubuntu/.openclaw/workspace/cerita-basim/documents/` (22 file HTML + 1 CSS + 1 manifest)
+- **Kiro spec:** `~/.kiro/specs/cerita-basim/` (`requirements.md`, `design.md`)
+- **Prototype entry point:** `documents/ScreenIndex_CeritaBasim_2026-05-19.html`
+- **Dashboard tracking:** `documents/ProjectDashboard_CeritaBasim_2026-05-19.html`
+- **README (entrypoint untuk agent):** `/home/ubuntu/.openclaw/workspace/cerita-basim/README.md`
+
+### Stack
+
+| Layer | Pilihan | Free tier limit |
+|-------|---------|-----------------|
+| Framework | Astro 5 + @astrojs/cloudflare | — |
+| Hosting | Cloudflare Pages | Unlimited deploy + bandwidth |
+| Database | Cloudflare D1 (SQLite) | 5GB storage, 5M reads/day |
+| KV | Cloudflare KV | 100k reads/day |
+| Workers | Cloudflare Workers | 100k req/day |
+| Email | Resend | 3k email/bulan |
+| Auth admin | Cloudflare Access | Gratis <50 user |
+| Anti-spam | Cloudflare Turnstile | Gratis |
+| Analytics | Cloudflare Web Analytics | Gratis, cookieless |
+| Storage | Cloudflare R2 | 10GB |
+
+### Domain & DNS
+
+- Domain: `cerita.basim.id` (sudah di Cloudflare)
+- SSL: Cloudflare auto (full strict)
+- Pages project name: `cerita-basim` (belum dibuat di CF dashboard)
+
+### Database schema (D1)
+
+4 tabel utama:
+- `comments` — komentar threaded (1-level reply), status pending/approved/rejected/spam
+- `trusted_emails` — whitelist email yang sudah pernah disetujui
+- `subscribers` — newsletter (unconfirmed/active/unsubscribed/bounced)
+- `dispatches` — newsletter send tracking (cursor-based resume)
+
+KV keys:
+- `reactions:<slug>:<emoji>` → count
+- `reactions:<slug>:<fp>:<emoji>` → presence (TTL 1y)
+- `ratelimit:comment:<ip_hash>` → count (TTL 60s)
+- `ratelimit:subscribe:<ip_hash>` → count (TTL 600s)
+- `cache:comments:<slug>` → JSON (TTL 30s)
+
+### API endpoints (14 screen → 11 API routes)
+
+| Endpoint | Method | Auth | Purpose |
+|----------|--------|------|---------|
+| `/api/comments?post=` | GET | none | List approved comments |
+| `/api/comments` | POST | Turnstile | Submit comment |
+| `/api/reactions/[slug]` | GET | none | Get reaction counts |
+| `/api/reactions/[slug]` | POST | none | Toggle reaction |
+| `/api/subscribe` | POST | Turnstile | Subscribe email |
+| `/api/subscribe/confirm?token=` | GET | token | Confirm double opt-in |
+| `/api/subscribe/unsubscribe?token=` | GET | token | One-click unsub |
+| `/api/admin/comments?status=` | GET | CF Access | Moderation queue |
+| `/api/admin/comments/[id]` | PATCH | CF Access | Approve/reject/spam |
+| `/api/admin/dispatch` | POST | CF Access | Trigger newsletter |
+| `/api/admin/dispatch/[id]` | GET | CF Access | Poll progress |
+
+### Commands (dari `/home/ubuntu/.openclaw/workspace/cerita-basim/`)
+
+```bash
+# Install (belum dijalankan — registry issue)
+bun install
+
+# Dev
+bun run dev
+
+# Build
+bun run build
+
+# Deploy
+bun run astro build && wrangler pages deploy dist/
+
+# DB migrations
+bun run db:migrate        # remote
+bun run db:migrate:local  # local (miniflare)
+
+# Type check
+bun run typecheck
+```
+
+### Brand
+
+- **Nama:** Cerita Basim
+- **Tagline:** "Karya, cerita, & pembaca."
+- **Direction:** Editorial Indonesian-warm
+- **Palette:** sand #f6f1e7, ink #1b1410, terracotta #c2410c, forest #1b3b2f, saffron #b58105
+- **Typography:** Fraunces (display) + DM Sans (body) + JetBrains Mono (code)
+- **Logo:** SVG wordmark "cb" monogram + "Cerita Basim" text (no external logo file)
+
+### Performance targets
+
+- FCP: <1s di 4G Indonesia (p75)
+- LCP: <1.5s
+- CLS: <0.1
+- Lighthouse: ≥95 semua axis
+- Build time: <90s
+- Cost: $0/bulan (s.d. 10k pv + 1.5k subscriber)
+
+### Status implementasi (2026-05-19)
+
+- [x] Product workflow selesai (Market Research → PRFAQ → PRD → Prototype)
+- [x] Kiro spec clean (0 diagnostics)
+- [x] Prototype 14 screen fully interactive
+- [x] Project scaffold (`package.json`, `astro.config.mjs`, `tsconfig.json`, folder structure)
+- [x] `wrangler.toml` created (D1, KV, R2 bindings)
+- [x] Content collection schema (`src/content/config.ts`)
+- [x] Global CSS ported (`src/styles/global.css`)
+- [x] D1 migration (`migrations/0001_init.sql`)
+- [x] Lib helpers (db, kv, crypto, turnstile, spam, resend, markdown, access)
+- [x] Sample content seeded (1 post, 2 projects)
+- [x] README.md for agent readability
+- [x] All files moved to openclaw workspace
+- [ ] Dependencies installed (`bun install`)
+- [ ] Layout components (Header, Footer, ThemeToggle)
+- [ ] Pages (static + dynamic)
+- [ ] API endpoints
+- [ ] Deploy ke Cloudflare Pages
+
+
+### Cerita Basim — Production deployment
+
+**Live URL:** https://cerita.basim.id
+**Repo:** https://github.com/muhamadbasim/cerita-basim (public)
+**Pages dashboard:** https://dash.cloudflare.com/cbc57ab3d897a8ec18bf1323218b3af8/pages/view/cerita-basim
+
+**Cloudflare resource IDs:**
+- Account id: `cbc57ab3d897a8ec18bf1323218b3af8`
+- Zone id (basim.id): `6fca9e22ac3e997db76ea6775dd05249`
+- D1 database id: `3019e117-c519-487d-bc05-e68e7bafef67`
+- KV namespace id: `97d6c3df93b4476399d5e1bc4485dc0d`
+- R2 bucket: `cerita-basim-assets`
+- Pages project id: `45b25029-03a7-4c39-9805-4072bb59be0f`
+- DNS record id (cerita CNAME): `87d4c850ff92a8a8ca34d555bf787c07`
+
+**Deploy commands (dari `/home/ubuntu/.openclaw/workspace/cerita-basim/`):**
+
+```bash
+# Build + deploy (pakai env var inline — token jangan di-commit)
+export CLOUDFLARE_API_TOKEN=<token>
+export CLOUDFLARE_ACCOUNT_ID=cbc57ab3d897a8ec18bf1323218b3af8
+bun run build
+./node_modules/.bin/wrangler pages deploy dist --project-name=cerita-basim --branch=main
+
+# Run D1 migration
+./node_modules/.bin/wrangler d1 execute cerita-basim-db --remote --file=migrations/0001_init.sql
+
+# List D1 tables
+./node_modules/.bin/wrangler d1 execute cerita-basim-db --remote --command="SELECT name FROM sqlite_master WHERE type='table'"
+
+# Tail Pages logs (wrangler 4.92+ recommended)
+./node_modules/.bin/wrangler pages deployment tail --project-name=cerita-basim
+```
+
+**Smoke test commands:**
+
+```bash
+curl -sI https://cerita.basim.id/
+curl -s https://cerita.basim.id/api/reactions/pindah-dari-medium
+curl -s https://cerita.basim.id/rss.xml | head -3
+```
+
+
+## Cerita Basim
+
+- **Lokasi proyek (kanonis):** `/home/ubuntu/.openclaw/workspace/cerita-basim/`
+- **Git remote:** `origin/main` (branch `main`, sebelumnya tracked di workspace ini)
+- **Stack:** Astro + Cloudflare Workers + D1 + KV + R2 (Bun lockfile, bukan npm)
+- **Site URL:** `https://cerita.basim.id`
+- **Wrangler bindings (production di `wrangler.toml`):**
+  - D1 database `id = 3019e117-c519-487d-bc05-e68e7bafef67`
+  - KV namespace `id = 97d6c3df93b4476399d5e1bc4485dc0d`
+  - R2 bucket `cerita-basim-assets`
+  - `compatibility_date = "2025-05-19"`, `nodejs_compat` flag aktif
+
+### Struktur top-level
+
+```
+cerita-basim/
+├── src/                       # Astro pages, components, lib (sumber utama)
+│   ├── components/{layout,newsletter,post}/...
+│   ├── content/{posts,projects}/...
+│   ├── lib/{access,crypto,kv,markdown,resend,spam,turnstile}.ts
+│   └── pages/                 # admin, api, cerita, karya, subscribe, dll
+├── workers/                   # Cloudflare Worker scripts (cron / queue)
+├── migrations/                # D1 SQL migrations (0001..0003_agent_publish)
+├── tests/                     # Vitest tests (api + integration) — merged dari /home/ubuntu/cerita-basim
+├── public/                    # static assets (favicon, robots.txt)
+├── documents/                 # blueprint docs
+├── AGENT-PUBLISHING.md        # API guide untuk agent publishing
+├── DEPLOY.md
+├── README.md
+├── astro.config.mjs
+├── wrangler.toml              # production config — JANGAN overwrite dengan local-dev
+├── vitest.config.ts
+├── package.json + bun.lock
+└── .archive-from-home-2026-05-20/  # backup file lama yang konflik (git-ignored)
+```
+
+### Workflow umum
+
+| Task                       | Command (jalankan di folder proyek)                |
+| -------------------------- | -------------------------------------------------- |
+| Install deps               | `bun install`                                      |
+| Local dev                  | `bun run dev` (Astro dev server)                   |
+| Build                      | `bun run build`                                    |
+| Run tests                  | `bun run test` atau `bunx vitest run`              |
+| Apply migration (local D1) | `bunx wrangler d1 migrations apply DB --local`     |
+| Apply migration (remote)   | `bunx wrangler d1 migrations apply DB --remote`    |
+| Deploy                     | `bunx wrangler deploy`                             |
+
+### Catatan penting
+
+- `migrations/0003_agent_publish.sql` mendukung agent publishing pipeline (Register Agent → Get Token → Submit Draft → Admin Review → Publish). Detail di `AGENT-PUBLISHING.md`.
+- `src/lib/markdown.ts` versi sekarang ada di git; varian yang lebih ketat (escape HTML eksplisit, regex anti-ReDoS) tersimpan di `.archive-from-home-2026-05-20/conflicts/markdown.ts` untuk review.
+- Komponen comment ada dua varian historis: `.astro` (kanonis, dipakai sekarang) dan `.tsx` (di archive).
+- Folder `.archive-from-home-2026-05-20/` di-ignore git via `.gitignore`. Aman untuk dihapus setelah review.

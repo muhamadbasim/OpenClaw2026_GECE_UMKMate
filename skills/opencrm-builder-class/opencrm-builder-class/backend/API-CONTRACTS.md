@@ -378,7 +378,7 @@ Generated from Elysia route objects on 2026-04-29. Source: `apps/backend/src/ind
 
 ## API v1 Mirror Routes
 
-These routes mirror the core module stack under `/api/v1`. Compatibility-only `/api/ai-settings`, `/api/ai-providers*`, and developer keys are not mounted under `/api/v1` in `src/index.ts`.
+These routes mirror the core module stack under `/api/v1`. Compatibility-only `/api/ai-settings`, `/api/ai-providers*`, and developer keys are not mounted under `/api/v1` in `src/index.ts`. **`authModule` is also intentionally NOT mounted under `/api/v1`** in the canonical source `apps/backend/src/index.ts` (snapshot 2026-05-13, SHA `159f4101…`); the `/api/v1/auth/*` rows below are illustrative of what the mirror would expose if `authModule` were mirrored, but at runtime they do not exist. Frontend always uses `/api/auth/*` and root Better Auth `/auth/*`. (Resolution of CR-2, doc-sync 2026-05-18.)
 
 | Method | Path | Auth | Params | Query | Body | Response | Source |
 |---|---|---|---|---|---|---|---|

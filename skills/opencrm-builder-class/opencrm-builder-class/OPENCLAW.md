@@ -573,7 +573,7 @@ ocm-progress-track
 ```
 
 ## 12. Backend Source Shape
-`apps/backend/src/index.ts` plugin order:
+`apps/backend/src/index.ts` plugin order. **NOTE**: the `/api/v1` group below is an *abbreviated illustration*. The canonical byte-exact source (snapshot 2026-05-13, SHA `159f4101…`) **does NOT mirror `authModule` under `/api/v1`** — only `userModule, conversation, message` are mirrored there. Frontend always uses `/api/auth/*`, never `/api/v1/auth/*`. See `backend/reference/files/053__src_index.ts.md` for the byte-exact form. (Doc-sync 2026-05-18, resolves CR-1.)
 
 ```ts
 export const app = new Elysia()
@@ -584,7 +584,8 @@ export const app = new Elysia()
   .use(appContext)
   .get('/health', () => ({ status: 'healthy', timestamp: new Date().toISOString(), version: '2.0.0' }))
   .group('/api', (app) => app.use(authModule).use(userModule).use(conversation).use(message))
-  .group('/api/v1', (app) => app.use(authModule).use(userModule).use(conversation).use(message))
+  // illustrative; canonical source omits authModule from this mirror:
+  .group('/api/v1', (app) => app.use(userModule).use(conversation).use(message))
 ```
 
 `appContext` resolution order:
